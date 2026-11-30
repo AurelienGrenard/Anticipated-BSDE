@@ -4,7 +4,7 @@ This repository contains the reproducibility code and retained numerical
 outputs for:
 
 > Cyril Bénézet, Stéphane Crépey, and Aurélien Grenard,  
-> *Markovian Anticipated BSDEs, Their Feynman-Kac Representation and the Convergence Rate of Their Time-Discretization*, 2026.
+> *Markovian Anticipated BSDEs, Their Feynman-Kac Representation, and Their Time-Discretization*, 2026.
 
 Two independent numerical studies share one implementation of normalized
 Hermite regression: the three Peng--Yang benchmarks used to test the time
@@ -12,7 +12,7 @@ scheme, and the initial-margin MKABSDE with conditional CVaR.
 
 ## Preprint
 
-[Markovian Anticipated BSDEs, Their Feynman-Kac Representation and the Convergence Rate of Their Time-Discretization](Markovian%20Anticipated%20BSDEs%2C%20Their%20Feynman-Kac%20Representation%20and%20the%20Convergence%20Rate%20of%20Their%20Time-Discretization.pdf) (PDF).
+[Markovian Anticipated BSDEs, Their Feynman-Kac Representation, and Their Time-Discretization](Markovian%20Anticipated%20BSDEs%2C%20Their%20Feynman-Kac%20Representation%20and%20the%20Convergence%20Rate%20of%20Their%20Time-Discretization.pdf) (PDF, 28 November 2026).
 
 Preprint, 2026; not yet submitted.
 
@@ -121,7 +121,7 @@ and their commands are documented in [initial_margin/README.md](initial_margin/R
 ## Executed result notebooks
 
 - `peng_yang/notebooks/peng_yang_results.ipynb` records the full command,
-  convergence tables, and six paper figures.
+  convergence tables, and six supplementary benchmark figures.
 - `initial_margin/notebooks/initial_margin_results.ipynb` records the full
   commands, the call/butterfly relative-MVA tables, and the three-estimator
   direct-MKABSDE comparison, plus the larger-margin-period table and its checks.
@@ -129,7 +129,7 @@ and their commands are documented in [initial_margin/README.md](initial_margin/R
 The notebooks are presentation layers only: they read committed JSON and PNG
 artifacts and contain no solver implementation.
 
-The five initial-margin table bodies can also be regenerated with
+The four initial-margin tables in the preprint and the supplementary spatial-grid comparison can be regenerated with
 `python tools/export_initial_margin_tables.py --output-dir /tmp/absde-paper-tables`.
 CPU tests and retained-artifact checks run automatically on pull requests;
 they do not rerun the full GPU campaigns.
