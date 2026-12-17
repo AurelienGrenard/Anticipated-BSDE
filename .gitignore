@@ -13,6 +13,7 @@ dist/
 *.egg-info/
 
 # Local working files, not part of the replication package
+/paper.pdf
 /Tex/
 /articles/
 /legacy/

@@ -2,7 +2,7 @@
 
 Cyril Bénézet, Stéphane Crépey and Aurélien Grenard · Submission package · December 2026
 
-[Paper](paper.pdf) · [Tables 1–4](initial_margin/results/tables.md) · [Executed notebook](initial_margin/notebooks/initial_margin_results.ipynb) · [Numerical method](initial_margin/README.md)
+[Paper on arXiv](https://arxiv.org/abs/2612.22065) · [Tables 1–4](initial_margin/results/tables.md) · [Executed notebook](initial_margin/notebooks/initial_margin_results.ipynb) · [Numerical method](initial_margin/README.md)
 
 ## Check the paper in seconds
 

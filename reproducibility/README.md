@@ -1,8 +1,8 @@
 # Reproducing the submission
 
-The release is designed to work unpacked, including offline. The PDF, executed
-notebook, summary tables and raw prices are in the archive. No TeX installation,
-API key, pretrained network, private dataset or Git checkout is needed.
+The [paper is available on arXiv](https://arxiv.org/abs/2612.22065).
+The archive contains the code, executed notebook, summary tables and raw
+prices. You can verify the results offline without a Git checkout.
 
 ## Archived results versus simulation
 
@@ -13,7 +13,7 @@ python tools/verify_artifacts.py
 python -m initial_margin.tables --check --output reruns/export
 ```
 
-The SHA-256 manifest identifies the submission PDF, code, environment files,
+The SHA-256 manifest identifies the code, environment files,
 notebook, prices and reference report. Table regeneration uses only Python's
 standard library and the unrounded total prices in
 [`runs.json`](../initial_margin/results/runs.json). The expected Markdown report

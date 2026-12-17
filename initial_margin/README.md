@@ -1,6 +1,6 @@
 # From the MVA equation to Tables 1–4
 
-[Paper](../paper.pdf) · [Reproduction commands](../README.md) · [All four tables](results/tables.md)
+[Paper on arXiv](https://arxiv.org/abs/2612.22065) · [Reproduction commands](../README.md) · [All four tables](results/tables.md)
 
 We solve for the adjustment MVA = V − Vᵇˢ, with zero terminal condition.
 The reported quantity is 100 × MVA₀ / V₀ᵇˢ. The future **loss** uses the
