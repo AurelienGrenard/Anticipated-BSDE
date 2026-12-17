@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "anticipated-bsde"
-version = "2.0.0"
+version = "2.0.1"
 description = "Reproducibility code for Markovian anticipated BSDEs"
 readme = "README.md"
 license = {file = "LICENSE"}
