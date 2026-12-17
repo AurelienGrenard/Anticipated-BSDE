@@ -68,3 +68,24 @@ def test_positive_delay_and_alignment():
         assert cfg.delay_steps * cfg.dt == pytest.approx(case.theta)
     with pytest.raises(ValueError, match="integer"):
         ExperimentConfig(time_steps=50, margin_period=0.03)
+
+
+def test_case_checker_compares_raw_prices(monkeypatch, capsys):
+    """Report differences even when they disappear at manuscript precision."""
+    from initial_margin import check_case
+    from initial_margin.tables import ARCHIVE, read_runs
+
+    archive = read_runs(ARCHIVE / "runs.json")
+    argv = ["check_case", "horizons", "butterfly", "--device", "cpu"]
+    monkeypatch.setattr(sys, "argv", argv)
+    monkeypatch.setattr(check_case, "run_case", lambda case, device: archive[case])
+    check_case.main()
+    assert "match exactly" in capsys.readouterr().out
+    case = next(c for c in archive if c.study == "horizons" and c.product == "butterfly"
+                and c.seed == 42 and c.theta == 0.02)
+    archive[case]["prices"]["learning"] += 1e-12
+    with pytest.raises(SystemExit, match="Not bit-identical"):
+        check_case.main()
+    monkeypatch.setattr(sys, "argv", argv + ["--seed", "99"])
+    with pytest.raises(SystemExit):
+        check_case.main()

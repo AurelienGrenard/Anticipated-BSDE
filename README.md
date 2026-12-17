@@ -50,6 +50,17 @@ python -m initial_margin.run_campaign --quick --device cpu --output reruns/smoke
 The smoke test exercises both products and all five pricing methods with
 reduced settings. It is not a reproduction of the published numbers.
 
+To check **one seed at full size** on the reference GPU, without writing files:
+
+```bash
+python -m initial_margin.check_case baseline call
+python -m initial_margin.check_case horizons butterfly --theta 0.02 --seed 42
+```
+
+These compare unrounded total prices, not the means across seeds. The second
+also trains the VaR/ES network and runs nested Monte Carlo. This exact check
+is stricter than comparing the displayed digits.
+
 For a **full rerun**, use the [reference CUDA environment](reproducibility/README.md).
 The following commands simulate all 82 cases from scratch, export the results
 and compare them with the paper. They never overwrite the archive.

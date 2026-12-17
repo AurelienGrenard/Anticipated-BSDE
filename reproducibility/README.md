@@ -61,6 +61,12 @@ python -m initial_margin.run_campaign --device cuda --output reruns/full
 python -m initial_margin.tables --runs reruns/full/runs.json --output reruns/full/report --check
 ```
 
+For one full-size case, use `python -m initial_margin.check_case STUDY PRODUCT`
+with `--steps`, `--theta` and `--seed` from the protocol above. For example,
+`python -m initial_margin.check_case refinement call --theta 0.50` checks
+the 400-step call on seed 42. The command reports every price difference
+and returns a nonzero exit status for any difference before rounding.
+
 A full run is substantially more expensive than the CPU check. Each completed
 case is saved atomically. To continue an interrupted run in the same environment:
 
