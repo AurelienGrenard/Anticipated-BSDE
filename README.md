@@ -2,7 +2,7 @@
 
 Cyril Bénézet, Stéphane Crépey and Aurélien Grenard · Submission package · December 2026
 
-[Paper on arXiv](https://arxiv.org/abs/2612.22065) · [Tables 1–4](initial_margin/results/tables.md) · [Executed notebook](initial_margin/notebooks/initial_margin_results.ipynb) · [Numerical method](initial_margin/README.md)
+[![Zenodo DOI: 10.5281/zenodo.25331791](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25331791-blue)](https://doi.org/10.5281/zenodo.25331791) · [Paper on arXiv](https://arxiv.org/abs/2612.22065) · [Tables 1–4](initial_margin/results/tables.md) · [Executed notebook](initial_margin/notebooks/initial_margin_results.ipynb) · [Numerical method](initial_margin/README.md)
 
 ## Check the paper in seconds
 
