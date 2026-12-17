@@ -2,7 +2,7 @@
 
 Cyril Bénézet, Stéphane Crépey and Aurélien Grenard · Submission package · December 2026
 
-[Paper (44 pages)](paper.pdf) · [Tables 1–4](initial_margin/results/tables.md) · [Executed notebook](initial_margin/notebooks/initial_margin_results.ipynb) · [Numerical method](initial_margin/README.md)
+[Paper](paper.pdf) · [Tables 1–4](initial_margin/results/tables.md) · [Executed notebook](initial_margin/notebooks/initial_margin_results.ipynb) · [Numerical method](initial_margin/README.md)
 
 ## Check the paper in seconds
 
@@ -24,11 +24,11 @@ python -m initial_margin.tables --check --output reruns/tables
 
 | Where to look in the paper | What to reproduce |
 | --- | --- |
-| Example 4.4, pp. 34–35 | Two exact calculations with conditional expectations. No simulation or fitted coefficients. |
-| Sections 5–6, pp. 35–40 | [MVA solver](initial_margin/solvers.py), [Hermite regression](hermite/regression.py) and [conditional ES](initial_margin/risk/) |
-| Tables 1–2, p. 41 | Call and butterfly, 50/100/200 time steps, ten seeds |
-| Table 3 and Section 7.1, p. 41 | Three margin periods at 200 steps, plus a separate 400-step check |
-| Table 4, p. 42 | Gauss–Legendre, VaR/ES learning and nested Monte Carlo on common paths |
+| Example 4.4 | Two exact calculations with conditional expectations. No simulation or fitted coefficients. |
+| Sections 5–6 | [MVA solver](initial_margin/solvers.py), [Hermite regression](hermite/regression.py) and [conditional ES](initial_margin/risk/) |
+| Tables 1–2 | Call and butterfly, 50/100/200 time steps, ten seeds |
+| Table 3 and Section 7.1 | Three margin periods at 200 steps, plus a separate 400-step check |
+| Table 4 | Gauss–Legendre, VaR/ES learning and nested Monte Carlo on common paths |
 
 The numbers are **MVA percentages**, not total prices. Tables 1–2 use ten
 seeds; Tables 3–4 use the first three. This explains the slightly different
