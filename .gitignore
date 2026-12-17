@@ -12,6 +12,9 @@ build/
 dist/
 *.egg-info/
 
-# The manuscript and source articles remain local to the authors.
+# Only the compiled paper is public, never the private working directories.
 /Tex/
 /articles/
+
+# Local reproductions and exported table fragments
+/reruns/

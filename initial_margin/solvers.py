@@ -25,7 +25,7 @@ from .risk import (
     RiskEstimatorConfig,
     make_risk_estimator,
 )
-from .simulation import normalized_state, simulate_paths
+from .simulation import normalized_state
 
 
 @dataclass
@@ -219,58 +219,3 @@ def solve_proxy(
         z_values,
         models_represent_mva=True,
     )
-
-
-def solve_no_im(
-    config: ExperimentConfig,
-    brownian: torch.Tensor,
-    increments: torch.Tensor,
-    spots: torch.Tensor,
-) -> SolverResult:
-    """Solve the no-initial-margin BSDE as a numerical bias control."""
-    steps = config.time_steps
-    y_values = torch.empty_like(spots)
-    need_control = config.rate != config.drift
-    z_values = torch.zeros_like(spots) if need_control else None
-    y_values[:, -1] = product_payoff(spots[:, -1], config)
-    y_models: list[HermiteModel] = [None] * steps  # type: ignore[list-item]
-    theta = (config.rate - config.drift) / config.volatility
-
-    for step in range(steps - 1, -1, -1):
-        state = normalized_state(brownian, step, config.dt)
-        ytilde, z = _one_step_fits(
-            y_values[:, step + 1], increments[:, step], state, config, need_control
-        )
-        y_target = (ytilde if z is None else ytilde + config.dt * theta * z) / (
-            1.0 + config.rate * config.dt
-        )
-        y_model = fit_hermite(state, y_target, config.hermite_degree, config.ridge)
-        y_models[step] = y_model
-        y_values[:, step] = predict_hermite(y_model, state)
-        if z is not None:
-            z_values[:, step] = z
-    return SolverResult("no_im_control", y_models, y_values, z_values)
-
-
-def solve_all(
-    config: ExperimentConfig,
-    device: torch.device | str = "cpu",
-    *,
-    risk_settings: RiskEstimatorConfig | None = None,
-) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, list[SolverResult]]:
-    """Simulate one common experiment and solve all three equations with CRNs."""
-    device = torch.device(device)
-    brownian, increments, spots = simulate_paths(config, device)
-    direct = solve_direct(
-        config,
-        brownian,
-        increments,
-        spots,
-        risk_settings=risk_settings,
-    )
-    nonlinear = solve_proxy(
-        config, brownian, increments, spots, linear=False
-    )
-    linear = solve_proxy(config, brownian, increments, spots, linear=True)
-    no_im = solve_no_im(config, brownian, increments, spots)
-    return brownian, increments, spots, [direct, nonlinear, linear, no_im]

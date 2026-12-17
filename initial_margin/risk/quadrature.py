@@ -32,7 +32,7 @@ def gaussian_law_quadrature(
 
 
 class QuadratureRiskEstimator:
-    """Regress BS-plus-CVaR targets from the weighted conditional loss distribution."""
+    """Evaluate the risk term pointwise from the weighted conditional loss law."""
 
     name = "quadrature"
 

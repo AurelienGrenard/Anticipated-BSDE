@@ -9,7 +9,6 @@ import subprocess
 from typing import Any
 
 import numpy as np
-import scipy
 import torch
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,7 +26,7 @@ def provenance(device: torch.device) -> dict[str, Any]:
         revision = None
     return {
         "python": platform.python_version(), "torch": torch.__version__,
-        "numpy": np.__version__, "scipy": scipy.__version__,
+        "numpy": np.__version__,
         "cuda": torch.version.cuda, "device": str(device),
         "gpu": torch.cuda.get_device_name(device) if device.type == "cuda" else None,
         "torch_threads": torch.get_num_threads(), "git_revision": revision,

@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite the accompanying paper."
-title: "Markovian Anticipated BSDEs, Their Feynman-Kac Representation, and Their Time-Discretization"
+title: "Markovian Anticipated Backward Stochastic Differential Equations and Their Time Discretization"
+repository-code: "https://github.com/AurelienGrenard/Anticipated-BSDE"
 type: software
 authors:
   - family-names: Bénézet
@@ -9,6 +10,6 @@ authors:
     given-names: Stéphane
   - family-names: Grenard
     given-names: Aurélien
-version: 1.1.0
-date-released: 2026-09-02
+version: 2.0.0
+date-released: 2026-12-17
 license: BSD-3-Clause
