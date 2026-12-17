@@ -12,9 +12,11 @@ build/
 dist/
 *.egg-info/
 
-# Only the compiled paper is public, never the private working directories.
+# Local working files, not part of the replication package
 /Tex/
 /articles/
+/legacy/
+/.github/
 
 # Local reproductions and exported table fragments
 /reruns/

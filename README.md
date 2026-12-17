@@ -77,5 +77,4 @@ the new estimates. See [Reproducibility](reproducibility/README.md) for seeds,
 hardware, provenance and archive checks.
 
 The code is licensed under [BSD-3-Clause](LICENSE). See [CITATION.cff](CITATION.cff)
-for citation metadata. Historical experiments are isolated in the Git repository
-under `legacy/` and omitted from the submission ZIP.
+for citation metadata.

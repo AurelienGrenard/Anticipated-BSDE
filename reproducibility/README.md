@@ -90,17 +90,9 @@ precision, not equality of file hashes across fresh runs.
 
 ## Provenance
 
-The submission reorganizes previously computed prices; it does not replace
-them with newly fitted or hand-entered numbers. The original source hashes
-in the archive refer to the **historical** code, not to the submission's
-new runner. In a Git checkout, the provenance check is:
+The source hashes in `runs.json` identify the code used for the original
+CUDA runs. The [submission manifest](artifacts.sha256) identifies the files
+distributed here, including the current runner and the unrounded prices.
 
-```bash
-python legacy/tools/verify_artifacts.py
-python legacy/extract_paper_runs.py | diff -u initial_margin/results/runs.json -
-```
-
-The second command checks the original code fingerprints, joins the archived
-runs by their configurations, and verifies the shared quadrature prices exactly.
-The reviewer ZIP does not need this historical material. To open the optional
-notebook interactively, install JupyterLab 4.6.1 and ipykernel 7.3.0 separately.
+To open the optional [notebook](../initial_margin/notebooks/initial_margin_results.ipynb)
+interactively, install JupyterLab 4.6.1 and ipykernel 7.3.0 separately.
