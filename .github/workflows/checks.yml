@@ -32,4 +32,18 @@ jobs:
       - name: Verify retained artifacts and run CPU tests
         run: |
           python tools/verify_artifacts.py
-          pytest -q
+          python -m initial_margin.tables --check
+          python -m pytest -q
+          python -m initial_margin.run_campaign --quick --device cpu --output reruns/smoke
+      - name: Check that the retained prices come from the original CUDA records
+        run: |
+          python legacy/tools/verify_artifacts.py
+          python legacy/extract_paper_runs.py | diff -u initial_margin/results/runs.json -
+      - name: Check the reviewer archive without the legacy directory
+        run: |
+          mkdir -p "$RUNNER_TEMP/review"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/review"
+          cd "$RUNNER_TEMP/review"
+          test ! -e legacy
+          python tools/verify_artifacts.py
+          python -m initial_margin.tables --check

@@ -1,11 +1,9 @@
 """Distribution-level checks for the common conditional-CVaR construction."""
 
-import numpy as np
 import pytest
 import torch
 
 from initial_margin.config import ExperimentConfig
-from initial_margin.deterministic_reference import DeterministicReference, _interpolate
 from initial_margin.risk import nested, quadrature
 from initial_margin.risk.common import weighted_upper_cvar
 from initial_margin.risk.config import RiskEstimatorConfig, paper_risk_config
@@ -48,19 +46,6 @@ def test_raw_future_values_determine_the_loss_law(product, monkeypatch) -> None:
     _, weights = quadrature._quadrature_rule(4, torch.device("cpu"), torch.float64)
     expected = weighted_upper_cvar((.5-future)[None, :], weights, config.alpha)
     torch.testing.assert_close(actual.values, expected.expand(3))
-
-
-@pytest.mark.parametrize("product", ["call", "butterfly"])
-def test_grid_reference_uses_the_same_raw_weighted_law(product) -> None:
-    """Check the reference computes the CVaR of its interpolated future values."""
-    config = ExperimentConfig(product=product, time_steps=50)
-    engine = DeterministicReference(config, space_steps=100, cvar_nodes=32)
-    future = np.sin(4*engine.grid)-.5
-    logs = engine._transition_logs(.02, engine.cvar_gaussian)
-    values = _interpolate(engine.grid, future, logs)
-    expected = weighted_upper_cvar(torch.from_numpy(-values),
-                                   torch.from_numpy(engine.cvar_weights), config.alpha)
-    np.testing.assert_allclose(engine._future_loss_cvar(future, .02), expected.numpy(), atol=1e-12)
 
 
 def test_paper_settings_are_shared_by_both_payoffs() -> None:

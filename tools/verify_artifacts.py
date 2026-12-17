@@ -1,4 +1,4 @@
-"""Verify the SHA-256 manifest of every retained numerical artifact."""
+"""Verify the SHA-256 manifest of the submission package."""
 
 from __future__ import annotations
 
@@ -33,6 +33,8 @@ def main() -> None:
     """Reject missing or modified artifacts and print one compact success line."""
     failures = []
     entries = _entries()
+    if not entries or len(entries) != len({path for _, path in entries}):
+        raise SystemExit("empty manifest or duplicate entries")
     for expected, path in entries:
         if not path.is_file():
             failures.append(f"missing: {path.relative_to(ROOT)}")
@@ -40,7 +42,7 @@ def main() -> None:
             failures.append(f"checksum mismatch: {path.relative_to(ROOT)}")
     if failures:
         raise SystemExit("\n".join(failures))
-    print(f"Verified {len(entries)} retained artifacts from {MANIFEST.relative_to(ROOT)}")
+    print(f"Verified {len(entries)} submission files from {MANIFEST.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

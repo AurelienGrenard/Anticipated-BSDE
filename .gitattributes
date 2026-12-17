@@ -1,0 +1,9 @@
+# The submission archive contains only material used by the paper.
+legacy export-ignore
+legacy/** linguist-vendored
+.github export-ignore
+*.pdf binary
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.ipynb text eol=lf

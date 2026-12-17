@@ -24,8 +24,7 @@ def hermite_basis(state: torch.Tensor, degree: int) -> torch.Tensor:
     """Evaluate normalized probabilists' Hermite polynomials up to ``degree``.
 
     The returned columns are orthonormal under a standard Gaussian law. The
-    recurrence avoids hard-coding a particular degree and is shared by both
-    numerical experiments.
+    paper uses degree two for the direct equation and both proxies.
     """
     if degree < 0:
         raise ValueError("degree must be non-negative")

@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+*:Zone.Identifier
+
+.venv/
+venv/
+
+build/
+dist/
+*.egg-info/
+
+# The manuscript and source articles remain local to the authors.
+/Tex/
+/articles/

@@ -1,0 +1,1148 @@
+{
+  "runtime": {
+    "python": "3.11.15",
+    "torch": "2.12.1+cu130",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "cuda": "13.0",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 4090 Laptop GPU",
+    "torch_threads": 4,
+    "source_sha256": {
+      "hermite/__init__.py": "698d4756f95f0ba6d5d566f17a1d08c7500f922bdc7933bcf9bac4d585a48f2b",
+      "hermite/regression.py": "9396f54e0b5ed706c0b4cd8a84a8ee625f3deac6d53c38932148b060de4f8a20",
+      "initial_margin/__init__.py": "554fa84c8c3ef1f803addad58e1cdd03f60933b8d1db4f946fee086776f84628",
+      "initial_margin/compare_risk_estimators.py": "304d6d1bfb411f7401634c29499ea7478109324dd8361e549b3c6ffe5cc3174e",
+      "initial_margin/config.py": "8911ccc6d5d5c50d1ae4832a7362271baad4e563f98151c90de8604ce0de9cfe",
+      "initial_margin/deterministic_reference.py": "7e7f2d7af32f5bbdd610b4737cc3c1b559180a0c77e55f6bba9591d0e4c23344",
+      "initial_margin/evaluation.py": "4ff67a63ec2ef4af753c5aff72309b7c79a94a61dafad1a23a0ec5bbe920a6a7",
+      "initial_margin/margin_periods.py": "6caf3eb93b0e46cf8796826b8564afc765a229524e60ff4ea5a704d929b8995d",
+      "initial_margin/problem.py": "dcc50b8e39d7c86225eeb52e1ce6e6730a82ccc9137f0759035ae92944508887",
+      "initial_margin/reproducibility.py": "9154ab94149f307f134faa411a52d5cc5640f9e72e4a8323d7faaa7ee3dee1eb",
+      "initial_margin/risk/__init__.py": "e4218254c603942dcec04fb9a542a554a16dde3173a5dbd2dcadddb6625da4db",
+      "initial_margin/risk/common.py": "d9b24a663e1137512551f383f8c4311b0e728d19a59b63e471ac22fc67e48fdf",
+      "initial_margin/risk/config.py": "9d18c22272a215aea843ad4a167057034d4a2f8ed56a0674d8583802169e7aef",
+      "initial_margin/risk/learning.py": "ba2ca708dce0b6249f452f608ff6f0a2b0610126f8c484cad428366c12c59e5e",
+      "initial_margin/risk/nested.py": "d8091f711baea21b8df838d299337db5ce1b4c137b80d1fa7db0b8d27610b9b3",
+      "initial_margin/risk/quadrature.py": "d80c0714cd5c5facd53a594e1247e441088d3e3f6d4f923597798b96cbddb2e6",
+      "initial_margin/run_campaign.py": "3dacbf21992e3496a7b32ec310869cb3de76e9c4ad47328987258459d8937146",
+      "initial_margin/simulation.py": "35459e9579bffabca92a665c1c2088b4c316a4670c01ee01acaefb271f174e07",
+      "initial_margin/solvers.py": "a9662aabb3e6019ebf594222553f6bc683cd2a7e125e240e2209c08f0e025c79",
+      "initial_margin/timing.py": "c1d385550788600141eee091adfe17037f6957c085417ea4d1f0bde64a0cf3e8"
+    },
+    "original_revisions": {
+      "atm_call_experiment.json": "b8c2fa1691c66cac61bcac34d6a99456e3221874",
+      "atm_butterfly_experiment.json": "889fdbbc2121103464bff2db6a4fcf4a80f72a97",
+      "cvar_method_comparison.json": "889fdbbc2121103464bff2db6a4fcf4a80f72a97",
+      "cvar_method_long_horizons.json": "889fdbbc2121103464bff2db6a4fcf4a80f72a97",
+      "margin_periods/metadata.json": "889fdbbc2121103464bff2db6a4fcf4a80f72a97",
+      "margin_period_time_check/metadata.json": "889fdbbc2121103464bff2db6a4fcf4a80f72a97"
+    }
+  },
+  "quick": false,
+  "complete": true,
+  "rows": [
+    {
+      "study": "baseline",
+      "product": "call",
+      "steps": 50,
+      "theta": 0.02,
+      "seed": 42,
+      "black_scholes": 2.1741116981115187,
+      "prices": {
+        "quadrature": 2.1928175072101825,
+        "nonlinear": 2.1960565112498607,
+        "linear": 2.195981883144311
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "call",
+      "steps": 50,
+      "theta": 0.02,
+      "seed": 43,
+      "black_scholes": 2.1741116981115187,
+      "prices": {
+        "quadrature": 2.1928670670474633,
+        "nonlinear": 2.196105674066073,
+        "linear": 2.1960309355828143
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "call",
+      "steps": 50,
+      "theta": 0.02,
+      "seed": 44,
+      "black_scholes": 2.1741116981115187,
+      "prices": {
+        "quadrature": 2.192859777435424,
+        "nonlinear": 2.1961015684935705,
+        "linear": 2.1960269239351566
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "call",
+      "steps": 50,
+      "theta": 0.02,
+      "seed": 45,
+      "black_scholes": 2.1741116981115187,
+      "prices": {
+        "quadrature": 2.192846173490911,
+        "nonlinear": 2.1960876961551414,
+        "linear": 2.1960130415462547
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "call",
+      "steps": 50,
+      "theta": 0.02,
+      "seed": 46,
+      "black_scholes": 2.1741116981115187,
+      "prices": {
+        "quadrature": 2.192793659279287,
+        "nonlinear": 2.1960349954280174,
+        "linear": 2.1959605231243606
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "call",
+      "steps": 50,
+      "theta": 0.02,
+      "seed": 47,
+      "black_scholes": 2.1741116981115187,
+      "prices": {
+        "quadrature": 2.192842225014888,
+        "nonlinear": 2.1960830895351595,
+        "linear": 2.196008464801288
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "call",
+      "steps": 50,
+      "theta": 0.02,
+      "seed": 48,
+      "black_scholes": 2.1741116981115187,
+      "prices": {
+        "quadrature": 2.1928382935629442,
+        "nonlinear": 2.196080737715115,
+        "linear": 2.1960061207846664
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "call",
+      "steps": 50,
+      "theta": 0.02,
+      "seed": 49,
+      "black_scholes": 2.1741116981115187,
+      "prices": {
+        "quadrature": 2.1928348067906462,
+        "nonlinear": 2.196073108966498,
+        "linear": 2.1959984435482056
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "call",
+      "steps": 50,
+      "theta": 0.02,
+      "seed": 50,
+      "black_scholes": 2.1741116981115187,
+      "prices": {
+        "quadrature": 2.192898865074997,
+        "nonlinear": 2.1961401057218644,
+        "linear": 2.1960652698454175
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "call",
+      "steps": 50,
+      "theta": 0.02,
+      "seed": 51,
+      "black_scholes": 2.1741116981115187,
+      "prices": {
+        "quadrature": 2.192831429701639,
+        "nonlinear": 2.196070686426546,
+        "linear": 2.1959959996682525
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "call",
+      "steps": 100,
+      "theta": 0.02,
+      "seed": 42,
+      "black_scholes": 2.1741116981115187,
+      "prices": {
+        "quadrature": 2.1927567262827927,
+        "nonlinear": 2.1959806319518185,
+        "linear": 2.1959056767828415
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "call",
+      "steps": 100,
+      "theta": 0.02,
+      "seed": 43,
+      "black_scholes": 2.1741116981115187,
+      "prices": {
+        "quadrature": 2.192809987235013,
+        "nonlinear": 2.196035600395079,
+        "linear": 2.1959605135984934
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "call",
+      "steps": 100,
+      "theta": 0.02,
+      "seed": 44,
+      "black_scholes": 2.1741116981115187,
+      "prices": {
+        "quadrature": 2.192800479730543,
+        "nonlinear": 2.19602958794529,
+        "linear": 2.1959546054740633
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "call",
+      "steps": 100,
+      "theta": 0.02,
+      "seed": 45,
+      "black_scholes": 2.1741116981115187,
+      "prices": {
+        "quadrature": 2.1927974888690156,
+        "nonlinear": 2.1960238960747063,
+        "linear": 2.1959488633626125
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "call",
+      "steps": 100,
+      "theta": 0.02,
+      "seed": 46,
+      "black_scholes": 2.1741116981115187,
+      "prices": {
+        "quadrature": 2.192797343859653,
+        "nonlinear": 2.1960284944379485,
+        "linear": 2.195953676243266
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "call",
+      "steps": 100,
+      "theta": 0.02,
+      "seed": 47,
+      "black_scholes": 2.1741116981115187,
+      "prices": {
+        "quadrature": 2.192775690574431,
+        "nonlinear": 2.196004776786116,
+        "linear": 2.1959299278320477
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "call",
+      "steps": 100,
+      "theta": 0.02,
+      "seed": 48,
+      "black_scholes": 2.1741116981115187,
+      "prices": {
+        "quadrature": 2.192800574037423,
+        "nonlinear": 2.19602776885727,
+        "linear": 2.1959528048613257
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "call",
+      "steps": 100,
+      "theta": 0.02,
+      "seed": 49,
+      "black_scholes": 2.1741116981115187,
+      "prices": {
+        "quadrature": 2.1927837012309865,
+        "nonlinear": 2.1960103408539116,
+        "linear": 2.195935425068673
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "call",
+      "steps": 100,
+      "theta": 0.02,
+      "seed": 50,
+      "black_scholes": 2.1741116981115187,
+      "prices": {
+        "quadrature": 2.1928298099348824,
+        "nonlinear": 2.1960567436845033,
+        "linear": 2.195981679647755
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "call",
+      "steps": 100,
+      "theta": 0.02,
+      "seed": 51,
+      "black_scholes": 2.1741116981115187,
+      "prices": {
+        "quadrature": 2.192789185605542,
+        "nonlinear": 2.196016651545592,
+        "linear": 2.195941716912611
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "call",
+      "steps": 200,
+      "theta": 0.02,
+      "seed": 42,
+      "black_scholes": 2.1741116981115187,
+      "prices": {
+        "quadrature": 2.1927460090490034,
+        "nonlinear": 2.195963822399664,
+        "linear": 2.195888742289605
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "call",
+      "steps": 200,
+      "theta": 0.02,
+      "seed": 43,
+      "black_scholes": 2.1741116981115187,
+      "prices": {
+        "quadrature": 2.1927782957998785,
+        "nonlinear": 2.1959959253687433,
+        "linear": 2.1959207026322685
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "call",
+      "steps": 200,
+      "theta": 0.02,
+      "seed": 44,
+      "black_scholes": 2.1741116981115187,
+      "prices": {
+        "quadrature": 2.1928107422280863,
+        "nonlinear": 2.1960309309236115,
+        "linear": 2.1959556934257725
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "call",
+      "steps": 200,
+      "theta": 0.02,
+      "seed": 45,
+      "black_scholes": 2.1741116981115187,
+      "prices": {
+        "quadrature": 2.1927771050717615,
+        "nonlinear": 2.19599990930217,
+        "linear": 2.195924808440181
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "call",
+      "steps": 200,
+      "theta": 0.02,
+      "seed": 46,
+      "black_scholes": 2.1741116981115187,
+      "prices": {
+        "quadrature": 2.1927611676179555,
+        "nonlinear": 2.19598190670005,
+        "linear": 2.1959068568258764
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "call",
+      "steps": 200,
+      "theta": 0.02,
+      "seed": 47,
+      "black_scholes": 2.1741116981115187,
+      "prices": {
+        "quadrature": 2.1927513318646756,
+        "nonlinear": 2.1959711600637677,
+        "linear": 2.1958960718256564
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "call",
+      "steps": 200,
+      "theta": 0.02,
+      "seed": 48,
+      "black_scholes": 2.1741116981115187,
+      "prices": {
+        "quadrature": 2.192773987439844,
+        "nonlinear": 2.1959917916645955,
+        "linear": 2.1959166273232475
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "call",
+      "steps": 200,
+      "theta": 0.02,
+      "seed": 49,
+      "black_scholes": 2.1741116981115187,
+      "prices": {
+        "quadrature": 2.1927762158275166,
+        "nonlinear": 2.1959982212073186,
+        "linear": 2.1959231684975773
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "call",
+      "steps": 200,
+      "theta": 0.02,
+      "seed": 50,
+      "black_scholes": 2.1741116981115187,
+      "prices": {
+        "quadrature": 2.1928178050554217,
+        "nonlinear": 2.1960405598722974,
+        "linear": 2.195965403808486
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "call",
+      "steps": 200,
+      "theta": 0.02,
+      "seed": 51,
+      "black_scholes": 2.1741116981115187,
+      "prices": {
+        "quadrature": 2.192755034434959,
+        "nonlinear": 2.1959753218867193,
+        "linear": 2.195900262156137
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "butterfly",
+      "steps": 50,
+      "theta": 0.02,
+      "seed": 42,
+      "black_scholes": 0.3090347071554689,
+      "prices": {
+        "quadrature": 0.3113992944006927,
+        "nonlinear": 0.3112715061126595,
+        "linear": 0.3112682613983885
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "butterfly",
+      "steps": 50,
+      "theta": 0.02,
+      "seed": 43,
+      "black_scholes": 0.3090347071554689,
+      "prices": {
+        "quadrature": 0.311397381904998,
+        "nonlinear": 0.31127225455251156,
+        "linear": 0.3112690240526259
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "butterfly",
+      "steps": 50,
+      "theta": 0.02,
+      "seed": 44,
+      "black_scholes": 0.3090347071554689,
+      "prices": {
+        "quadrature": 0.31140204521577897,
+        "nonlinear": 0.31127553653173023,
+        "linear": 0.311272304647207
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "butterfly",
+      "steps": 50,
+      "theta": 0.02,
+      "seed": 45,
+      "black_scholes": 0.3090347071554689,
+      "prices": {
+        "quadrature": 0.3114036482491196,
+        "nonlinear": 0.31127636613612764,
+        "linear": 0.3112731267755899
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "butterfly",
+      "steps": 50,
+      "theta": 0.02,
+      "seed": 46,
+      "black_scholes": 0.3090347071554689,
+      "prices": {
+        "quadrature": 0.31140500548925176,
+        "nonlinear": 0.31127619271123963,
+        "linear": 0.3112729723256761
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "butterfly",
+      "steps": 50,
+      "theta": 0.02,
+      "seed": 47,
+      "black_scholes": 0.3090347071554689,
+      "prices": {
+        "quadrature": 0.31140215086773354,
+        "nonlinear": 0.3112765156734216,
+        "linear": 0.3112732737208718
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "butterfly",
+      "steps": 50,
+      "theta": 0.02,
+      "seed": 48,
+      "black_scholes": 0.3090347071554689,
+      "prices": {
+        "quadrature": 0.311402608485252,
+        "nonlinear": 0.31127471673373586,
+        "linear": 0.3112714811249373
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "butterfly",
+      "steps": 50,
+      "theta": 0.02,
+      "seed": 49,
+      "black_scholes": 0.3090347071554689,
+      "prices": {
+        "quadrature": 0.31139865400168804,
+        "nonlinear": 0.3112711612930981,
+        "linear": 0.3112679281030461
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "butterfly",
+      "steps": 50,
+      "theta": 0.02,
+      "seed": 50,
+      "black_scholes": 0.3090347071554689,
+      "prices": {
+        "quadrature": 0.3114014797517775,
+        "nonlinear": 0.31127510822613824,
+        "linear": 0.31127186549297203
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "butterfly",
+      "steps": 50,
+      "theta": 0.02,
+      "seed": 51,
+      "black_scholes": 0.3090347071554689,
+      "prices": {
+        "quadrature": 0.31140162168483987,
+        "nonlinear": 0.3112741452688591,
+        "linear": 0.3112709113035454
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "butterfly",
+      "steps": 100,
+      "theta": 0.02,
+      "seed": 42,
+      "black_scholes": 0.3090347071554689,
+      "prices": {
+        "quadrature": 0.3114236574721921,
+        "nonlinear": 0.31129681907292245,
+        "linear": 0.3112934797149887
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "butterfly",
+      "steps": 100,
+      "theta": 0.02,
+      "seed": 43,
+      "black_scholes": 0.3090347071554689,
+      "prices": {
+        "quadrature": 0.31142322134527967,
+        "nonlinear": 0.3112979559911431,
+        "linear": 0.31129460659422203
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "butterfly",
+      "steps": 100,
+      "theta": 0.02,
+      "seed": 44,
+      "black_scholes": 0.3090347071554689,
+      "prices": {
+        "quadrature": 0.3114259691331887,
+        "nonlinear": 0.31129730391290344,
+        "linear": 0.3112939666108031
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "butterfly",
+      "steps": 100,
+      "theta": 0.02,
+      "seed": 45,
+      "black_scholes": 0.3090347071554689,
+      "prices": {
+        "quadrature": 0.3114244005034696,
+        "nonlinear": 0.31129786816718596,
+        "linear": 0.3112945428405224
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "butterfly",
+      "steps": 100,
+      "theta": 0.02,
+      "seed": 46,
+      "black_scholes": 0.3090347071554689,
+      "prices": {
+        "quadrature": 0.3114270350291774,
+        "nonlinear": 0.3112988142544516,
+        "linear": 0.31129548726349865
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "butterfly",
+      "steps": 100,
+      "theta": 0.02,
+      "seed": 47,
+      "black_scholes": 0.3090347071554689,
+      "prices": {
+        "quadrature": 0.3114268936314799,
+        "nonlinear": 0.31129873813076003,
+        "linear": 0.31129540449412857
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "butterfly",
+      "steps": 100,
+      "theta": 0.02,
+      "seed": 48,
+      "black_scholes": 0.3090347071554689,
+      "prices": {
+        "quadrature": 0.31142368503637663,
+        "nonlinear": 0.31129685010846536,
+        "linear": 0.3112935258004038
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "butterfly",
+      "steps": 100,
+      "theta": 0.02,
+      "seed": 49,
+      "black_scholes": 0.3090347071554689,
+      "prices": {
+        "quadrature": 0.3114239589885476,
+        "nonlinear": 0.31129908683787383,
+        "linear": 0.31129575671947435
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "butterfly",
+      "steps": 100,
+      "theta": 0.02,
+      "seed": 50,
+      "black_scholes": 0.3090347071554689,
+      "prices": {
+        "quadrature": 0.31142074828568833,
+        "nonlinear": 0.3112934519272118,
+        "linear": 0.3112901094369644
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "butterfly",
+      "steps": 100,
+      "theta": 0.02,
+      "seed": 51,
+      "black_scholes": 0.3090347071554689,
+      "prices": {
+        "quadrature": 0.31142568433330003,
+        "nonlinear": 0.31129810712079936,
+        "linear": 0.31129478506159175
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "butterfly",
+      "steps": 200,
+      "theta": 0.02,
+      "seed": 42,
+      "black_scholes": 0.3090347071554689,
+      "prices": {
+        "quadrature": 0.31143252595605025,
+        "nonlinear": 0.3113074208868087,
+        "linear": 0.3113040456252083
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "butterfly",
+      "steps": 200,
+      "theta": 0.02,
+      "seed": 43,
+      "black_scholes": 0.3090347071554689,
+      "prices": {
+        "quadrature": 0.31143091166619985,
+        "nonlinear": 0.3113066973912698,
+        "linear": 0.31130331263700994
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "butterfly",
+      "steps": 200,
+      "theta": 0.02,
+      "seed": 44,
+      "black_scholes": 0.3090347071554689,
+      "prices": {
+        "quadrature": 0.3114317077631811,
+        "nonlinear": 0.3113057862951946,
+        "linear": 0.3113024135915567
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "butterfly",
+      "steps": 200,
+      "theta": 0.02,
+      "seed": 45,
+      "black_scholes": 0.3090347071554689,
+      "prices": {
+        "quadrature": 0.3114343690301665,
+        "nonlinear": 0.31130737396856745,
+        "linear": 0.31130400701228716
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "butterfly",
+      "steps": 200,
+      "theta": 0.02,
+      "seed": 46,
+      "black_scholes": 0.3090347071554689,
+      "prices": {
+        "quadrature": 0.31143240996868893,
+        "nonlinear": 0.3113055625427718,
+        "linear": 0.31130218869998993
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "butterfly",
+      "steps": 200,
+      "theta": 0.02,
+      "seed": 47,
+      "black_scholes": 0.3090347071554689,
+      "prices": {
+        "quadrature": 0.3114331197279687,
+        "nonlinear": 0.31130660618306405,
+        "linear": 0.31130322610640365
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "butterfly",
+      "steps": 200,
+      "theta": 0.02,
+      "seed": 48,
+      "black_scholes": 0.3090347071554689,
+      "prices": {
+        "quadrature": 0.3114304973736304,
+        "nonlinear": 0.3113063629662934,
+        "linear": 0.3113029825167967
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "butterfly",
+      "steps": 200,
+      "theta": 0.02,
+      "seed": 49,
+      "black_scholes": 0.3090347071554689,
+      "prices": {
+        "quadrature": 0.3114342432511128,
+        "nonlinear": 0.3113068103393944,
+        "linear": 0.3113034456726628
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "butterfly",
+      "steps": 200,
+      "theta": 0.02,
+      "seed": 50,
+      "black_scholes": 0.3090347071554689,
+      "prices": {
+        "quadrature": 0.3114330124025995,
+        "nonlinear": 0.3113072296760849,
+        "linear": 0.31130386152823974
+      }
+    },
+    {
+      "study": "baseline",
+      "product": "butterfly",
+      "steps": 200,
+      "theta": 0.02,
+      "seed": 51,
+      "black_scholes": 0.3090347071554689,
+      "prices": {
+        "quadrature": 0.31143393828108423,
+        "nonlinear": 0.31130709014823876,
+        "linear": 0.3113037281688499
+      }
+    },
+    {
+      "study": "horizons",
+      "product": "call",
+      "steps": 200,
+      "theta": 0.02,
+      "seed": 42,
+      "black_scholes": 2.174111698111515,
+      "prices": {
+        "quadrature": 2.1927460090490034,
+        "nonlinear": 2.195963822399664,
+        "linear": 2.195888742289605,
+        "learning": 2.1927677727012798,
+        "nested_mc": 2.192767178300904
+      }
+    },
+    {
+      "study": "horizons",
+      "product": "call",
+      "steps": 200,
+      "theta": 0.02,
+      "seed": 43,
+      "black_scholes": 2.174111698111515,
+      "prices": {
+        "quadrature": 2.1927782957998785,
+        "nonlinear": 2.1959959253687433,
+        "linear": 2.1959207026322685,
+        "learning": 2.192822765433959,
+        "nested_mc": 2.19280417213934
+      }
+    },
+    {
+      "study": "horizons",
+      "product": "call",
+      "steps": 200,
+      "theta": 0.02,
+      "seed": 44,
+      "black_scholes": 2.174111698111515,
+      "prices": {
+        "quadrature": 2.1928107422280863,
+        "nonlinear": 2.1960309309236115,
+        "linear": 2.1959556934257725,
+        "learning": 2.192881267738945,
+        "nested_mc": 2.192818207204587
+      }
+    },
+    {
+      "study": "horizons",
+      "product": "call",
+      "steps": 200,
+      "theta": 0.1,
+      "seed": 42,
+      "black_scholes": 2.174111698111515,
+      "prices": {
+        "quadrature": 2.2070430910979106,
+        "nonlinear": 2.2218738231258977,
+        "linear": 2.2215178080093265,
+        "learning": 2.207103729066379,
+        "nested_mc": 2.20704524332412
+      }
+    },
+    {
+      "study": "horizons",
+      "product": "call",
+      "steps": 200,
+      "theta": 0.1,
+      "seed": 43,
+      "black_scholes": 2.174111698111515,
+      "prices": {
+        "quadrature": 2.2071083508988845,
+        "nonlinear": 2.2219380070661523,
+        "linear": 2.2215813130055735,
+        "learning": 2.2072641439306167,
+        "nested_mc": 2.207117696678371
+      }
+    },
+    {
+      "study": "horizons",
+      "product": "call",
+      "steps": 200,
+      "theta": 0.1,
+      "seed": 44,
+      "black_scholes": 2.174111698111515,
+      "prices": {
+        "quadrature": 2.2071738538532935,
+        "nonlinear": 2.222016894558078,
+        "linear": 2.2216601201173556,
+        "learning": 2.207334982536033,
+        "nested_mc": 2.207221968698584
+      }
+    },
+    {
+      "study": "horizons",
+      "product": "call",
+      "steps": 200,
+      "theta": 0.5,
+      "seed": 42,
+      "black_scholes": 2.174111698111515,
+      "prices": {
+        "quadrature": 2.2151172866030193,
+        "nonlinear": 2.2668832781357655,
+        "linear": 2.2655573385945216,
+        "learning": 2.215516581823258,
+        "nested_mc": 2.2150835272353375
+      }
+    },
+    {
+      "study": "horizons",
+      "product": "call",
+      "steps": 200,
+      "theta": 0.5,
+      "seed": 43,
+      "black_scholes": 2.174111698111515,
+      "prices": {
+        "quadrature": 2.2152084718888885,
+        "nonlinear": 2.2669788782395894,
+        "linear": 2.2656504632182037,
+        "learning": 2.2159405488673154,
+        "nested_mc": 2.2151924750548484
+      }
+    },
+    {
+      "study": "horizons",
+      "product": "call",
+      "steps": 200,
+      "theta": 0.5,
+      "seed": 44,
+      "black_scholes": 2.174111698111515,
+      "prices": {
+        "quadrature": 2.2152992221750303,
+        "nonlinear": 2.267137906816126,
+        "linear": 2.2658092062776243,
+        "learning": 2.216149948904595,
+        "nested_mc": 2.2153962401194125
+      }
+    },
+    {
+      "study": "horizons",
+      "product": "butterfly",
+      "steps": 200,
+      "theta": 0.02,
+      "seed": 42,
+      "black_scholes": 0.3090347071554751,
+      "prices": {
+        "quadrature": 0.31143252595605025,
+        "nonlinear": 0.3113074208868087,
+        "linear": 0.3113040456252083,
+        "learning": 0.31145452478567115,
+        "nested_mc": 0.3114582660446384
+      }
+    },
+    {
+      "study": "horizons",
+      "product": "butterfly",
+      "steps": 200,
+      "theta": 0.02,
+      "seed": 43,
+      "black_scholes": 0.3090347071554751,
+      "prices": {
+        "quadrature": 0.31143091166619985,
+        "nonlinear": 0.3113066973912698,
+        "linear": 0.31130331263700994,
+        "learning": 0.3114567255756308,
+        "nested_mc": 0.31144565463141166
+      }
+    },
+    {
+      "study": "horizons",
+      "product": "butterfly",
+      "steps": 200,
+      "theta": 0.02,
+      "seed": 44,
+      "black_scholes": 0.3090347071554751,
+      "prices": {
+        "quadrature": 0.3114317077631811,
+        "nonlinear": 0.3113057862951946,
+        "linear": 0.3113024135915567,
+        "learning": 0.31147774638414305,
+        "nested_mc": 0.3114116188702214
+      }
+    },
+    {
+      "study": "horizons",
+      "product": "butterfly",
+      "steps": 200,
+      "theta": 0.1,
+      "seed": 42,
+      "black_scholes": 0.3090347071554751,
+      "prices": {
+        "quadrature": 0.3136481677554943,
+        "nonlinear": 0.3136904593296863,
+        "linear": 0.31367704467212143,
+        "learning": 0.31369489239968495,
+        "nested_mc": 0.3136920449064978
+      }
+    },
+    {
+      "study": "horizons",
+      "product": "butterfly",
+      "steps": 200,
+      "theta": 0.1,
+      "seed": 43,
+      "black_scholes": 0.3090347071554751,
+      "prices": {
+        "quadrature": 0.3136433666830343,
+        "nonlinear": 0.31368877192691685,
+        "linear": 0.3136753188935352,
+        "learning": 0.3136957615112224,
+        "nested_mc": 0.31367078844640167
+      }
+    },
+    {
+      "study": "horizons",
+      "product": "butterfly",
+      "steps": 200,
+      "theta": 0.1,
+      "seed": 44,
+      "black_scholes": 0.3090347071554751,
+      "prices": {
+        "quadrature": 0.3136459363922566,
+        "nonlinear": 0.31368654215879793,
+        "linear": 0.3136731503937719,
+        "learning": 0.31370338530044906,
+        "nested_mc": 0.31360582210770244
+      }
+    },
+    {
+      "study": "horizons",
+      "product": "butterfly",
+      "steps": 200,
+      "theta": 0.5,
+      "seed": 42,
+      "black_scholes": 0.3090347071554751,
+      "prices": {
+        "quadrature": 0.3152625106857085,
+        "nonlinear": 0.3166642795613781,
+        "linear": 0.31663655660185286,
+        "learning": 0.3154210794640362,
+        "nested_mc": 0.315308608420287
+      }
+    },
+    {
+      "study": "horizons",
+      "product": "butterfly",
+      "steps": 200,
+      "theta": 0.5,
+      "seed": 43,
+      "black_scholes": 0.3090347071554751,
+      "prices": {
+        "quadrature": 0.3152565422819903,
+        "nonlinear": 0.3166628895353134,
+        "linear": 0.3166350626194466,
+        "learning": 0.3154873661357084,
+        "nested_mc": 0.3152900405537604
+      }
+    },
+    {
+      "study": "horizons",
+      "product": "butterfly",
+      "steps": 200,
+      "theta": 0.5,
+      "seed": 44,
+      "black_scholes": 0.3090347071554751,
+      "prices": {
+        "quadrature": 0.3152605531247796,
+        "nonlinear": 0.3166592415846978,
+        "linear": 0.3166316242822196,
+        "learning": 0.3154289149765172,
+        "nested_mc": 0.3152076800958458
+      }
+    },
+    {
+      "study": "refinement",
+      "product": "call",
+      "steps": 400,
+      "theta": 0.1,
+      "seed": 42,
+      "black_scholes": 2.174111698111515,
+      "prices": {
+        "quadrature": 2.206967178493048,
+        "nonlinear": 2.2217781161661607,
+        "linear": 2.2214223098260084
+      }
+    },
+    {
+      "study": "refinement",
+      "product": "call",
+      "steps": 400,
+      "theta": 0.5,
+      "seed": 42,
+      "black_scholes": 2.174111698111515,
+      "prices": {
+        "quadrature": 2.215011809014931,
+        "nonlinear": 2.266683178904908,
+        "linear": 2.2653588330397283
+      }
+    },
+    {
+      "study": "refinement",
+      "product": "butterfly",
+      "steps": 400,
+      "theta": 0.1,
+      "seed": 42,
+      "black_scholes": 0.3090347071554751,
+      "prices": {
+        "quadrature": 0.31364891220227076,
+        "nonlinear": 0.31368803523469996,
+        "linear": 0.3136745939744
+      }
+    },
+    {
+      "study": "refinement",
+      "product": "butterfly",
+      "steps": 400,
+      "theta": 0.5,
+      "seed": 42,
+      "black_scholes": 0.3090347071554751,
+      "prices": {
+        "quadrature": 0.3152605670530129,
+        "nonlinear": 0.31665882489642033,
+        "linear": 0.3166311222646553
+      }
+    }
+  ]
+}

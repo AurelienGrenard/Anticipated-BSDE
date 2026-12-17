@@ -1,4 +1,4 @@
-"""Normalized Hermite features shared by both numerical experiments."""
+"""Normalized Hermite features for the MVA and proxy regressions."""
 
 from .regression import (
     HermiteModel,
